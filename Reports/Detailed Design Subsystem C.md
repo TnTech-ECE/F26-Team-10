@@ -121,11 +121,10 @@ flowchart TD
 | **M1, M2** | Rotary Damper Actuator (`120 VAC`, `4–20 mA`, `25 s`, `10 mm` D-shaft, CCW, `135 Ω` feedback pot) | Siemens | SQM40.255R11 | SupplyHouse / HVAC Distributors | SQM40.255R11 | 2 | $672.00 | $1,344.00 | https://www.supplyhouse.com/Siemens-SQM40-255R11-Actuator-25-Sec-Timing-120V-4-20mA |
 | **AO1** | SIMATIC S7-1200 SM 1232 Analog Output Module (2-Ch, `±10 V` / `0–20 mA`, 14-bit) | Siemens | 6ES7232-4HA30-0XB0 | Automation24 / DigiKey | 6ES7232-4HA30-0XB0 | 1 | $202.00 | $202.00 | https://www.automation24.com/analog-output-module-siemens-simatic-s7-1200-sm-1232-6es7232-4ha30-0xb0 |
 | **TX1, TX2** | DIN-Rail Potentiometer-to-`0–10 VDC` Isolated Signal Conditioner (`24 VDC` powered) | Phoenix Contact | MINI MCR-SL-R-UI | DigiKey | 277-2142-ND | 2 | $118.00 | $236.00 | https://www.digikey.com/en/products/detail/phoenix-contact/2864095/1627051 |
-| **BRK1** | Mounting Kit / Adapter Bracket (`SQM33`/`SQM40` to damper valve, if needed) | Siemens | ASK33.1 | SupplyHouse | ASK33.1 | 2 | $38.00 | $76.00 | https://www.supplyhouse.com/Siemens-ASK33-1-Mounting-Kit |
 | **PB1** | 22 mm Mushroom Emergency Stop Push-Button (`1 NC + 1 NO`, Twist-to-Release) | Schneider Electric | XB4BS8442 | DigiKey | 2714-XB4BS8442-ND | 1 | $36.00 | $36.00 | https://www.digikey.com/en/products/detail/schneider-electric/XB4BS8442/5176389 |
 | **K1** | Safety-Rated Power Contactor (`24 VDC` Coil, `3-Pole NO`, `120 VAC` load switching) | Schneider Electric | LC1D09BD | DigiKey | 2714-LC1D09BD-ND | 1 | $48.00 | $48.00 | https://www.digikey.com/en/products/detail/schneider-electric/LC1D09BD/5176651 |
 | **CB1** | DIN-Rail Thermal-Magnetic Miniature Circuit Breaker (`1-Pole`, `5 A`, `120 VAC`) | Phoenix Contact | TMC 71B 05A | DigiKey | 277-17254-ND | 1 | $22.00 | $22.00 | https://www.digikey.com/en/products/detail/phoenix-contact/1019967/10293561 |
-| **TOTAL** | **Subsystem C Estimated Total** | | | | | | | **$1,964.00** | |
+| **TOTAL** | **Subsystem C Estimated Total** | | | | | | | **$1,888.00** | |
 
 ---
 
