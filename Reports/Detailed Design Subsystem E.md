@@ -92,23 +92,8 @@ Because the project is strictly **gas-free (`R-09`)**, live flue-gas sensors can
 
 ## 8. Operational Flowchart
 
-```mermaid
-flowchart TD
-    A([Start Data Acquisition Cycle 4 Hz]) --> B[Poll S7-1200 Physical Registers: AI0, AI1, HSC1]
-    B --> C[Tag Physical Channels as source = 'physical' DA-01]
-    C --> D{Selected Combustion Data Mode?}
-    D -- POT_INPUT --> E[Read SM 1231 AI2 & AI3 Voltages 0–10 VDC]
-    E --> F{Voltages Within Active<br/>0.5–9.5 V Span? DA-02}
-    F -- No Open/Short Fault --> G[Flag ERR-SENSOR-RANGE & Invalidate Channel]
-    F -- Yes --> H[Scale to O2 % & CO ppm; Tag source = 'simulated']
-    D -- FLOW_MODEL --> I[Compute O2 & CO from Air/Gas/RPM Flow Model; Tag source = 'simulated']
-    D -- CSV_REPLAY --> J[Read Next Row from Replay CSV; Tag source = 'replayed' DA-03]
-    H --> K{Check Data Type, NaN &<br/>Timestamp Freshness <= 1.0 s? DA-02}
-    I --> K
-    J --> K
-    K -- Invalid / Stale --> G
-    K -- Valid --> L([Publish Unified Telemetry Packet to UI, Optimizer & Logger])
-```
+<img width="2147" height="3249" alt="image" src="https://github.com/user-attachments/assets/07d59223-2b0f-49c5-8bfa-b3a6a39cc5de" />
+
 
 ---
 
