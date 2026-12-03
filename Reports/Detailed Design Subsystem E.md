@@ -67,18 +67,8 @@ Because the project is strictly **gas-free (`R-09`)**, live flue-gas sensors can
 ### 6.1 Simulated $\text{O}_2$ & $\text{CO}$ Panel Potentiometer Voltage-Divider Schematic
 
 ```
-  +24 VDC (PS2) ────┬───────────────────────────────────┐
-                    │                                   │
-                 [ R1: 14.0 kΩ, 1%, 0.25W ]          [ R2: 14.0 kΩ, 1%, 0.25W ]
-                    │ (V_top = 10.0 VDC)                │ (V_top = 10.0 VDC)
-                    ├───► POT1 (10 kΩ Linear, O2)       ├───► POT2 (10 kΩ Linear, CO)
-                    │      │ Wiper (0–10 VDC)           │      │ Wiper (0–10 VDC)
-                    │      ├───[ C1: 0.1 µF ]───┐       │      ├───[ C2: 0.1 µF ]───┐
-                    │      │                    │       │      │                    │
-                    │      └──► SM 1231 AI2+    │       │      └──► SM 1231 AI3+    │
-                    │           SM 1231 AI2- ───┼───────┤           SM 1231 AI3- ───┼───► 0V (M)
-                    │                           │       │                           │
-  0V Common (M) ────┴───────────────────────────┴───────┴───────────────────────────┘
+<img width="700" height="592" alt="image" src="https://github.com/user-attachments/assets/b44c39a8-994a-4367-a2a3-a1fff6f92bb9" />
+
 ```
 
 * **Status Statement (Full Multi-Channel Wiring Diagram):** **Still in development.** The complete enclosure terminal block diagram integrating `SM 1231` channels `AI2–AI5` with the main S7-1200 backplane is still in development pending final enclosure layout in Capstone 2.
