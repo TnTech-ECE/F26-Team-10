@@ -101,7 +101,7 @@ Because the project is strictly **gas-free (`R-09`)**, live flue-gas sensors can
 
 | Schematic Ref | Component Description | Manufacturer | Manufacturer P/N | Distributor | Distributor P/N | Qty | Unit Price | Extended Price | Purchasing URL |
 |:---|:---|:---|:---|:---|:---|---:|---:|---:|:---|
-| **AI1** | SIMATIC S7-1200 SM 1231 Analog Input Module (4-Ch, `±10 V` / `0–20 mA`, 13-bit) | Siemens | 6ES7231-4HD32-0XB0 | Automation24 / DigiKey | 6ES7231-4HD32-0XB0 | 1 | $234.00 | $234.00 | https://www.automation24.com/analog-input-module-siemens-simatic-s7-1200-sm-1231-6es7231-4hd32-0xb0 |
+| **AI1** | SIMATIC S7-1200 SM 1231 Analog Input Module (4-Ch, `±10 V` / `0–20 mA` / `4–20 mA`, 13-bit ADC, 24 VDC) | Siemens | 6ES7231-4HD32-0XB0 | PLC Direct | 6ES7231-4HD32-0XB0 | 1 | $288.74 | $288.74 | https://plc-direct.com/products/6es7231-4hd32-0xb0 |
 | **POT1, POT2** | Panel-Mount `10 kΩ` Linear Potentiometer (`±10%`, `2 W`, `1/4"` shaft, solder lug terminals) | Bourns | 3852A-202-103AL | DigiKey | 3852A-202-103AL-ND | 2 | $13.64 | $27.28 | https://www.digikey.com/en/products/detail/bourns-inc/3852A-202-103AL/2178754 |
 | **KNB1, KNB2** | Aluminum Instrument Control Knob with Indicator Line (`1/4"` shaft, matte black, 6-32 set screw) | Kilo International | OEJL-50-4-5 | DigiKey | 226-4088-ND | 2 | $11.26 | $22.52 | https://www.digikey.com/en/products/detail/kilo-international/OEJL-50-4-5/710642 |
 | **R1, R2** | Precision Metal Film Resistor (`14.0 kΩ`, `±1%`, `0.25 W`,`1/4 W` Through Hole, axial) | YAGEO | MFR-25FBF52-14K | DigiKey | 14.0KXBK-ND | 2 | $0.10 | $0.20 | https://www.digikey.com/en/products/detail/yageo/MFR-25FBF52-14K/13246 |
