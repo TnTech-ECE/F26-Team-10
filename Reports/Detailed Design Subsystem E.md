@@ -36,7 +36,7 @@ Because the project is strictly **gas-free (`R-09`)**, live flue-gas sensors can
 ### 2.2 Subsystem Constraints & Rationale
 1. **Ethical & Engineering Integrity Constraint (`IEEE Code of Ethics` / `R-11`, `DA-04`, `DA-05`):** Presenting simulated $\text{O}_2$ or $\text{CO}$ values as validated combustion performance would mislead the sponsor and violate professional ethics. Every data structure must bind the `source` tag (`physical`, `simulated`, or `replayed`) directly to the numerical value.
 2. **Hardware Input Span Constraint (`Siemens SM 1231`):** The S7-1200 analog input modules measure `0–10 VDC` (not passive resistance). Feeding a potentiometer directly from the `24 VDC` PLC supply would exceed the `10 VDC` input span; therefore, a fixed series drop-down resistor ($14\text{ k}\Omega$ in series with a $10\text{ k}\Omega$ potentiometer) scales the wiper sweep to `0–10 VDC` (`1.0–9.0 VDC` active span for live wire-break detection).
-3. **Sponsor Data Dependency (`Feasibility`):** Realistic replay testing depends on receiving recorded commissioning logs ($\text{O}_2$ and $\text{CO}$ paired with damper/fan positions) from Lochinvar; until received, the excess-air/$\text{O}_2$/$\text{CO}$ simulation model and panel potentiometers provide repeatable closed-loop testing.
+3. **Sponsor Data Dependency (`Feasibility`):** Realistic replay testing depends on receiving recorded commissioning logs ($\text{O}_2$ and $\text{CO}$ paired with damper/fan positions) from Lochinvar; until received, the excess-air($\text{O}_2$ and $\text{CO}$ simulation model and panel potentiometers provide repeatable closed-loop testing.
 
 ---
 
