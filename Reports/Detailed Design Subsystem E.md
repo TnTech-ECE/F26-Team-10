@@ -43,8 +43,7 @@ Because the project is strictly **gas-free (`R-09`)**, live flue-gas sensors can
 ## 3. Overview of Proposed Solution
 * **Hardware Expansion (`Siemens SM 1231 4-Ch AI`):** Because the `CPU 1212C` onboard analog inputs (`AI0`, `AI1`) are dedicated to the two `SQM40` actuator feedback transmitters, a **Siemens SM 1231 (`6ES7231-4HD32-0XB0`)** 4-channel `0–10 VDC` / `4–20 mA` analog input module is added to read the panel potentiometers (`AI2` = Simulated $\text{O}_2$, `AI3` = Simulated $\text{CO}$) with 2 spare channels (`AI4`, `AI5`) for future temperature/pressure simulation.
 * **Potentiometer Voltage-Divider Circuit:** Two panel-mounted $10\text{ k}\Omega$ linear potentiometers (`POT1`, `POT2`) are wired in series with precision $14\text{ k}\Omega$ (`1%`) resistors across the regulated `24 VDC` rail (`PS2`), yielding a linear `0.0–10.0 VDC` wiper range mapped in the S7-1200 to `0.0%–10.0% O₂` and `0–500 ppm CO`.
-* **Excess-Air Simulation Model (`FLOW_MODEL` mode):** Computes excess air $\lambda - 1$ from normalized air flow $\dot{V}_{\text{air}}(\theta_{\text{air}}, \text{RPM})$ and fuel flow $\dot{V}_{\text{fuel}}(\theta_{\text{gas}})$, mapping `15%` excess air to `3.0%` dry flue-gas $\text{O}_2$ and generating a steep $\text{CO}$ penalty curve as excess air drops below `5%`.
-
+- **Excess-Air Simulation Model (`FLOW_MODEL` mode):** Computes excess air λ − 1 from normalized air flow V̇<sub>air</sub>(θ<sub>air</sub>, RPM) and fuel flow V̇<sub>fuel</sub>(θ<sub>gas</sub>), mapping `15%` excess air to `3.0%` dry flue-gas O₂ and generating a steep CO penalty curve as excess air drops below `5%`.
 ---
 
 ## 4. Interface with Other Subsystems
