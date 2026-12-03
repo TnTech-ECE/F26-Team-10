@@ -103,11 +103,69 @@ Because the project is strictly **gas-free (`R-09`)**, live flue-gas sensors can
 
 ## 10. Analysis of Crucial Design Decisions
 1. **Voltage-Divider Span & Live Fault-Injection Capability (`DA-02`, `V-06`):** Nominal Vmax = 24 × 10/(14 + 10) = 10.00 V. With POT tolerance ±10% and R tolerance ±1%, at exactly 24 V the unloaded full-travel output ranges from 9.33 V to 10.62 V (supply variation adds further uncertainty). Nominal series current is 1 mA; resistor and potentiometer dissipation are approximately 14 mW and 10 mW, respectively. The SM 1231 has a 12-bit magnitude plus sign ADC; on the ±10 V range the ideal nominal step is approximately 2.44 mV, while the Siemens scaled data word uses 27648 counts at +10 V (0.362 mV per scaled count, not physical ADC resolution). Final excitation/limiting design and endpoint calibration are required; do not assume the existing divider is build-ready. Knob endpoints simulate out-of-range conditions, not proof of actual open/short detection.
-2. **Low-Pass RC Filtering (`C1`, `C2`):** Combining the $10\text{ k}\Omega$ source impedance with $C = 0.1\text{ }\mu\text{F}$ creates a passive anti-aliasing filter with cutoff frequency $f_c = \frac{1}{2\pi R C} \approx 159\text{ Hz}$, attenuating high-frequency switching noise while passing manual potentiometer adjustments cleanly at the `4 Hz` PLC polling rate.
+2. **Low-Pass RC Filtering (`C1`, `C2`):** Combining the $10\text{ k}\Omega$ source impedance with $C = 0.1\text{ }\mu\text{F}$ creates a passive anti-aliasing filter with cutoff frequency 272.84 Hz, attenuating high-frequency switching noise while passing manual potentiometer adjustments cleanly at the `4 Hz` PLC polling rate.
 3. **Dual Simulation Options (`POT_INPUT` + `FLOW_MODEL`):** Providing both physical potentiometer knobs and a mathematical excess-air model (~3% $\text{O}_2$ at ~15% excess air) allows both hands-on fault testing and repeatable automated convergence testing (`SS-11`) even if Lochinvar recorded datasets are delayed.
 
 ---
+**Voltage-Divider Tolerance**
 
+The selected Bourns potentiometer has a `±10%` resistance
+tolerance, and the YAGEO resistor has a `±1%` tolerance.
+
+| Condition | Maximum Wiper Voltage |
+|:---|---:|
+| Minimum component tolerance | 9.33 V |
+| Nominal resistance | 10.00 V |
+| Maximum component tolerance | 10.62 V |
+
+
+$V_{\max} = 24\left(\frac{10,000}{14,000 + 10,000}\right) = 10.00\text{ V}$
+These calculations assume an exact `24 VDC` supply.
+ 
+**A regulated excitation or voltage-limiting solution is
+still required to guarantee that the signal remains within
+the intended measurement range.**
+
+**Analog Input Resolution**
+
+The Siemens SM 1231 module uses 12 bits plus a sign bit,
+rather than 13 unsigned bits over a `0–10 V` span.
+
+The corrected nominal ADC resolution is approximately:
+
+$\frac{20}{2^{13}} = 2.44\text{ mV}$
+
+
+**Low pass** 
+
+$R_{\text{th}} = 10,000 \parallel 14,000$
+
+$R_{\text{th}} = 5,833.33\ \Omega$
+
+$f_c = \frac{1}{2\pi(5833.33)(0.1\times10^{-6})}$
+
+$\boxed{f_c = 272.84\text{ Hz}}$
+
+**Series Current Calculation:**
+
+$I = \frac{24}{14,000 + 10,000} = 1\text{ mA}$
+
+
+**Resistor Power Dissipation (R1 and R2):**
+
+$P_{R1} = I^2R$
+
+$P_{R1} = (0.001)^2(14,000)$
+
+$P_{R1} = 0.014\text{ W} = 14\text{ mW}$
+
+**Potentiometer Power Dissipation (POT1 and POT2):**
+
+$P_{\text{POT}} = I^2R$
+
+$P_{\text{POT}} = (0.001)^2(10,000)$
+
+$P_{\text{POT}} = 0.010\text{ W} = 10\text{ mW}$
 ## 11. References
 1. Siemens AG. *SIMATIC S7-1200 Programmable Controller System Manual — SM 1231 Analog Input Module Specifications*.
 2. American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE). *ASHRAE Handbook — Fundamentals* (Chapter on Combustion and Fuels: Stoichiometry, Excess Air, $\text{O}_2$, and $\text{CO}$ Relationships).
