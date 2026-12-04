@@ -41,7 +41,7 @@ Within the broader two-tier control architecture (Raspberry Pi supervisory compu
 Subsystem A is implemented as a responsive Python desktop/web-kiosk application (using `PySide6` or local `FastAPI` + Chromium kiosk mode) running on a **Raspberry Pi 4B/5** paired with a **7-inch HDMI capacitive touchscreen** mounted on the control cabinet door.
 
 * **Precondition & Mode Lock (`UI-01`, `UI-02`):** Before starting a `BENCH HARDWARE` run, the UI blocks execution until the operator checks off physical safety items (gas isolated, blower guards secured, E-Stop reset) and the Raspberry Pi confirms an active Modbus TCP heartbeat with the Siemens S7-1200 PLC.
-* **Live Telemetry & Source Tagging (`UI-04`–`UI-06`):** During execution across the 9 modulation points (`Table A.1`), the UI renders side-by-side gauges and trend plots showing `SQM40` Air/Gas damper angles (`°`), A. O. Smith blower speed (`RPM`), and simulated $\text{O}_2$/$\text{CO}$ levels, with color-coded source pills and automatic `STALE` masking if packet age exceeds `1.0 s`.
+* **Live Telemetry & Source Tagging (`UI-04`–`UI-06`):** During execution across the 9 modulation points (`Table A.1`), the UI renders side-by-side gauges and trend plots showing `SQM40` Air/Gas damper angles (`°`), A. O. Smith blower speed (`RPM`), and simulated $\text{O}_2$ and CO levels, with color-coded source pills and automatic `STALE` masking if packet age exceeds `1.0 s`.
 * **Approval & Export Gate (`UI-07`, `UI-10`):** At the end of a run (or after fault recovery), the UI transitions to the `Review` screen, summarizing baseline vs. optimized settings, known gas-free limitations, and one-click export to CSV and PDF/HTML.
 
 ---
@@ -51,7 +51,7 @@ Subsystem A is implemented as a responsive Python desktop/web-kiosk application 
 | Connected Subsystem | Direction | Communication Method | Data / Signals Transferred |
 |:---|:---|:---|:---|
 | **Subsystem B** (Supervisory & Optimization Software) | Bidirectional | Local Python IPC / WebSocket (`localhost`) at `4 Hz` (`250 ms`) | **UI → SW:** Mode selection, profile config, precondition sign-off, Start/Stop/Reset requests, manual Approve/Reject.<br>**SW → UI:** State-machine state, candidate values, objective scores ($J$), fault codes, S7-1200 heartbeat status. |
-| **Subsystem E** (Sensor, Simulation & Data-Input) | Input to UI | Local Python Telemetry Bus (`4 Hz`) | Timestamped values, units, validity flags, and source tags (`physical`, `simulated`, `replayed`) for Air/Gas angle (`°`), Blower speed (`RPM`), $\text{O}_2$ (`%`), and $\text{CO}$ (`ppm`). |
+| **Subsystem E** (Sensor, Simulation & Data-Input) | Input to UI | Local Python Telemetry Bus (`4 Hz`) | Timestamped values, units, validity flags, and source tags (`physical`, `simulated`, `replayed`) for Air/Gas angle (`°`), Blower speed (`RPM`), $\text{O}_2$ (`%`), and CO (`ppm`). |
 | **Subsystem F** (Logging, Reporting & Validation) | Bidirectional | Local Python Function Calls / File System | **UI → LOG:** Operator ID, precondition confirmation timestamps, manual approval decision, export trigger.<br>**LOG → UI:** Generated report preview path and export confirmation status. |
 | **Subsystems C & D** (Actuators & Blower via S7-1200) | Indirect / Isolated | No direct connection (isolated via Subsystem B & S7-1200 Ethernet) | Physical status displayed indirectly via Subsystem B; physical 22 mm E-Stop sits adjacent to UI screen. |
 
@@ -107,15 +107,13 @@ flowchart TD
 
 *Note: Exact enclosure-mount touchscreen bezel hardware is still in development pending final control-box sizing in Capstone 2.*
 
-| Schematic Ref | Component Description | Manufacturer | Manufacturer P/N | Distributor | Distributor P/N | Qty | Unit Price | Extended Price | Purchasing URL |
-|:---|:---|:---|:---|:---|:---|---:|---:|---:|:---|
-| **U1** | Raspberry Pi 4 Model B (4 GB RAM) | Raspberry Pi | SC0194 | DigiKey | 2648-SC0194-ND | 1 | $55.00 | $55.00 | https://www.digikey.com/en/products/detail/raspberry-pi/SC0194/10258781 |
-| **DISP1** | 7-Inch Capacitive HDMI Touchscreen Display (`800x480`, USB touch) | Waveshare | 7inch HDMI LCD (C) | Amazon / DigiKey | 1597-110991188-ND | 1 | $58.00 | $58.00 | https://www.digikey.com/en/products/detail/seeed-technology-co-ltd/110991188/9648860 |
-| **MEM1** | 64 GB Industrial High-Endurance microSD Card | SanDisk | SDSQQNR-064G-GN6IA | DigiKey | 4369-SDSQQNR-064G-GN6IA-ND | 1 | $16.50 | $16.50 | https://www.digikey.com/en/products/detail/sandisk/SDSQQNR-064G-GN6IA/13163700 |
-| **PS1** | DIN-Rail 5 VDC, 3 A Power Supply (for Raspberry Pi) | MEAN WELL | HDR-15-5 | DigiKey | 1866-2258-ND | 1 | $14.20 | $14.20 | https://www.digikey.com/en/products/detail/mean-well-usa-inc/HDR-15-5/7703417 |
-| **CBL1** | Micro-HDMI to Standard HDMI Cable (1 m) + Short USB-A to Micro-USB Cable | Tripp Lite | P580-003-MICRO | DigiKey | TL1834-ND | 1 | $12.00 | $12.00 | https://www.digikey.com/en/products/detail/tripp-lite/P580-003-MICRO/5181131 |
-| **MNT1** | DIN-Rail Mounting Bracket for Raspberry Pi 4 | Hammond / Bud | RPI-DIN-MNT | DigiKey | 377-RPI-DIN-MNT-ND | 1 | $14.00 | $14.00 | https://www.digikey.com/en/products/detail/bud-industries/RPI-DIN-MNT/13542419 |
-| **TOTAL** | **Subsystem A Estimated Total** | | | | | | | **$169.70** | |
+| Schematic Ref | Component Description | Manufacturer | Manufacturer P/N | Distributor | Qty | Unit Price | Extended Price | Purchasing URL |
+|:---|:---|:---|:---|:---|---:|---:|---:|:---|
+| **U1** | Raspberry Pi 4 Model B (4 GB RAM) | Raspberry Pi | SC0194 | DigiKey | 1 | $100.00 | $100.00 | https://www.digikey.com/en/products/detail/raspberry-pi/SC0194/10258781 |
+| **DISP1** | RASPBERRY PI TOUCH DISPLAY 2 | Raspberry Pi | 7inch HDMI LCD (C) | DigiKey | 1 | $60.00 | $60.00 | https://www.digikey.com/en/products/detail/raspberry-pi/SC1635/25323450?gclsrc=aw.ds&gad_source=1&gad_campaignid=20228387720&gbraid=0AAAAADrbLlj8TQnhfznLHpMHASdrBPRHs&gclid=Cj0KCQiAw8TYBhCLARIsAORGCx588oSPzXd0YCJ2OQrgvDpvd52PILFe07Klrf9xb04TJxFOuLUZqsUaAhypEALw_wcB |
+| **MEM1** | 64 GB Industrial High-Endurance microSD Card | SanDisk | SDSQQNR-064G-GN6IA 28461906 | Amazon | 1 | $25.99 | $25.99 | https://www.amazon.com/SanDisk-Endurance-microSDXC-Adapter-Monitoring/dp/B07P3D6Y5B/ref=sr_1_3?dib=eyJ2IjoiMSJ9.CSqDHFJxPhMNRf7tWYcS7h1ofWjwg0r5dZghhfaZrm_iOCKRizNXDWXV-Pih32rJ2wyW5BkEEWP5xEaE8LYjCUybLtM4qCLR8uZMtj5FzeqnWcpEUCr8JeCWLsIm9Z7OeME0g9zjjEYZzFbqOO5re94D4MmaRXnsTE0tcamaiQN-AmIcRO8KshraLHJbk6gm5NuOgOxXHSpqEuIhmDgtH0_y1x6v9Nj1C7f60FmiaYk.lnP0-0RUIXeFrpKOo_0qiZyKZBI8lhowcKBaDtlU96A&dib_tag=se&keywords=64gb%2Bhigh%2Bendurance%2Bmicro%2Bsd%2Bcard&qid=1796357669&sr=8-3&th=1 |
+| **PS1** | DIN-Rail 5 VDC, 3 A Power Supply (for Raspberry Pi) | MEAN WELL | HDR-30-5 | DigiKey | 1 | $15.40 | $15.40 | https://www.digikey.com/en/products/detail/mean-well-usa-inc/HDR-30-5/7703801?gclsrc=aw.ds&gad_source=1&gad_campaignid=20232005509&gbraid=0AAAAADrbLliFIoOMNFCOzonmhk94XFtbi&gclid=Cj0KCQiAw8TYBhCLARIsAORGCx4oeq_R8iyr4NmEoj5G3AIZrm6z_R53p4HDjn6-XmSqxxZ_F51__uYaAr05EALw_wcB |
+| **TOTAL** | **Subsystem A Estimated Total** | | | | | | | **$201.39** | |
 
 ---
 
