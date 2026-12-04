@@ -120,13 +120,13 @@ flowchart TD
 
 *Note: TIA Portal STEP 7 Basic license is assumed available via Tennessee Tech University ECE/ME automation lab resources; if unavailable, a student/educational license will be added in Capstone 2.*
 
-| Schematic Ref | Component Description | Manufacturer | Manufacturer P/N | Distributor | Distributor P/N | Qty | Unit Price | Extended Price | Purchasing URL |
-|:---|:---|:---|:---|:---|:---|---:|---:|---:|:---|
-| **PLC1** | SIMATIC S7-1200 CPU 1212C DC/DC/DC (8 DI, 6 DO transistor/PWM, 2 AI `0–10 V`, Ethernet) | Siemens | 6ES7212-1AE40-0XB0 | Automation24 / DigiKey | 6ES7212-1AE40-0XB0 | 1 | $272.00 | $272.00 | https://www.automation24.com/plc-siemens-simatic-s7-1200-cpu-1212c-dc-dc-dc-6es7212-1ae40-0xb0 |
-| **PS2** | DIN-Rail 24 VDC, 5 A (120 W) Industrial Power Supply (PLC, Sensors & Safety Relay) | MEAN WELL | NDR-120-24 | DigiKey | 1866-3481-ND | 1 | $31.50 | $31.50 | https://www.digikey.com/en/products/detail/mean-well-usa-inc/NDR-120-24/7705224 |
-| **ETH1** | Shielded Cat6 Ethernet Patch Cable (1 m, Raspberry Pi to S7-1200) | Tripp Lite | N201-003-BL | DigiKey | TL1745-ND | 1 | $6.50 | $6.50 | https://www.digikey.com/en/products/detail/tripp-lite/N201-003-BL/4437408 |
-| **RAIL1** | 35 mm Slotted Steel DIN Rail (200 mm length) | Phoenix Contact | 0801733 | DigiKey | 277-2818-ND | 2 | $5.20 | $10.40 | https://www.digikey.com/en/products/detail/phoenix-contact/0801733/2512839 |
-| **TOTAL** | **Subsystem B Estimated Total** | | | | | | | **$320.40** | |
+| Schematic Ref | Component Description | Manufacturer | Manufacturer P/N | Distributor | Qty | Unit Price | Extended Price | Purchasing URL |
+|:---|:---|:---|:---|:---|---:|---:|---:|:---|
+| **PLC1** | SIMATIC S7-1200 G2 CPU 1212C DC/DC/DC (8 DI, 6 DO transistor/PWM, 2 AI `0–10 V`, Ethernet) | Siemens | 6ES72121AG500XB0 | Digikey | 1 | $451.10 | $451.10 | https://www.digikey.com/en/products/detail/siemens/6ES72121AG500XB0/26517293 |
+| **PS2** | DIN-Rail 24 VDC, 5 A (120 W) Industrial Power Supply (PLC, Sensors & Safety Relay) | MEAN WELL | NDR-120-24 | DigiKey | 1 | $30.00 | $30.00 | https://www.digikey.com/en/products/detail/mean-well-usa-inc/NDR-120-24/7705220?gclsrc=aw.ds&gad_source=1&gad_campaignid=20232005509&gbraid=0AAAAADrbLliFIoOMNFCOzonmhk94XFtbi&gclid=Cj0KCQiAw8TYBhCLARIsAORGCx5GVJCLfbmQzVtUyRyFPqRPPQqik29eWJoVJzz8EBhoZrqC3HRla70aAnwHEALw_wcB |
+| **ETH1** | Shielded Cat6 Ethernet Patch Cable (1 m, Raspberry Pi to S7-1200) | C2G | C2G 00861 | Amazon | 1 | $6.95 | $6.95 | https://www.amazon.com/C2G-00861-Snagless-Shielded-Network/dp/B00ER7N52M/ref=sr_1_5?crid=2QDBA1EYRKYAI&dib=eyJ2IjoiMSJ9.0zJvH-7rUAo0fzI9_PCNwXuirYQK2USXxpQxbQjkya-zglruiA-c3tzW6qf1GQAkq23yL8phMzYf3DZnmlug6ZgBcxMo9eoabdIvTy8-5NTIia0LFyhoQeR2R191wW9urSIBINaZPBfbRrESKSYgEt3LCT4fe1pIjhT1alvSVcQ5wpDirr6ZlKUVINiiOYZdHFrENmLC32-kUT0PCJBbBWnYak__CxtMvs_UHz0M4JsgPEC-NzMWVGUbWtUFsv9vuW_k8lO3hr9iNeobQuZzTOZAldBD5qiyvhhQ-_3dupE.d7iZtE2gAxX3xDzqGP_umqH_m0pFpVR2Oe54x_3vZxU&dib_tag=se&keywords=Shielded%2BCat6%2BEthernet%2BPatch%2BCable&qid=1796359381&refinements=p_n_g-1003316711111%3A23949368011&rnid=23949337011&s=electronics&sprefix=shielded%2Bcat6%2Bethernet%2Bpatch%2Bcable%2Celectronics%2C137&sr=1-5&th=1 |
+| **RAIL1** | 35 mm Slotted Steel DIN Rail (10 in length) | WAGO Corporation | 210-112 | DigiKey | 2 | $2.41 | $4.82 | https://www.digikey.com/en/products/detail/wago-corporation/210-112/27691821?s=N4IgjCBcoLQBxVAYygMwIYBsDOBTANCAPZQDaIATAJwAsAbCALoC%2BzhFZIAIgJYB2AAgBK6HpibMgA |
+| **TOTAL** | **Subsystem B Estimated Total** | | | | | | | **$492.87** | |
 
 ---
 
