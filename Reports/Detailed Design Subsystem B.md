@@ -85,30 +85,7 @@ Subsystem B communicates over a standard shielded Cat6 Ethernet patch cable betw
 
 ## 8. Operational Flowchart
 
-```mermaid
-flowchart TD
-    A([Start]) --> B{Load & Validate Config<br/>& S7-1200 Heartbeat? SW-02 / R-18}
-    B -- Fail / Timeout --> SF[Stop/Fault State<br/>Zero Blower PWM, Hold Actuators, Log Fault]
-    B -- Pass --> C[Baseline State: Record Initial Positions & RPM]
-    C --> D[Command State: Generate Bounded Candidate<br/>from Table A.1 Local Search SW-03]
-    D --> E{Within Hard Bounds &<br/>No Stop Request? R-06}
-    E -- Out of Bounds --> H[Reject Candidate & Log Violation]
-    E -- Stop / E-Stop --> SF
-    E -- Valid --> F[Send Setpoints to S7-1200 via Modbus TCP]
-    F --> G[Stabilization State: Wait for Settling<br/>Within SW-06 Timeout 30 s]
-    G -- Timeout / Fault / Stop --> SF
-    G -- Stabilized --> I[Measurement State: Acquire Physical &<br/>Source-Tagged O2/CO Data SW-09]
-    I --> J{Data Fresh, Valid &<br/>CO <= CO_limit? SW-04 / SW-05}
-    J -- Critical / Stale Fault --> SF
-    J -- CO Limit Exceeded --> H
-    J -- Valid --> K[Evaluation State: Compute Objective Score J & Log]
-    H --> L{More Candidates in Budget<br/>& No Stop? SS-11}
-    K --> L
-    L -- Yes --> D
-    L -- No --> M[Review State: Present Best Candidate<br/>for Manual Approval R-17]
-    M --> N([End])
-    SF -. Operator Fault Review & Reset .-> A
-```
+![Subsystem_B_Flowchart](Detailed_Design_Images/Subsystem_B_Flowchart.jpg)
 
 ---
 
