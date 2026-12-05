@@ -4,7 +4,7 @@
 
 **Customer:** Lochinvar Corporation | **Supervisor:** Ben Putnam | **Instructor:** Christopher Johnson
 
-**Primary Owner:** Daniel Craig
+**Subsystem Lead:** Daniel Craig
 
 **Course:** ECE 4961 Capstone Design 1
 
@@ -58,7 +58,7 @@ Counting pulses over a 1-second gate at `100 Hz` gives only `±1%` quantization 
 | Connected Subsystem | Direction | Communication / Wiring Method | Data / Signals Transferred | 
 | ----- | ----- | ----- | ----- | 
 | **Subsystem B** (Supervisory & PLC Control) | Bidirectional | S7-1200 Internal Process Image + Ethernet Modbus TCP | **SW → BLOW:** Target speed (`RPM` / PWM duty `%`).  **BLOW → SW:** Measured `RPM` from blower tachometer, pulse period ($\mu\text{s}$), `FLT-TACH-LOSS`, and `FLT-BLOW-MISMATCH`. | 
-| **Subsystem C** (Actuators & Shared E-Stop) | Shared Safety Power | `120 VAC` (`CB2` protected) switched via shared `IEC 60204-1` Safety Contactor `K1` | Opening Hardware E-Stop cuts `120 VAC` to both the blower and `SQM40` actuators simultaneously. | 
+| **Subsystem C** (Actuators & Shared E-Stop) | Shared Safety Power | `120 VAC` (`CB2` protected) switched via Safety Contactor `K2`| Opening Hardware E-Stop cuts `120 VAC` to both the blower and `SQM40` actuators simultaneously. | 
 | **Subsystem E** (Sensor & Data Input) | Output to DAQ | S7-1200 `HSC1` Register | Continuous `[PHYSICAL]` blower `RPM` readings from the blower tachometer timestamped at `>= 1 Hz` (`SS-04`). | 
 | **Subsystem F** (Logging & Reporting) | Indirect via SW/DAQ | Logged via S7-1200 telemetry registers | Commanded vs. measured `RPM`, step response, and repeatability ($\mu, \sigma$) from the blower tachometer signal (`V-03`, `V-08`). | 
 
@@ -71,7 +71,7 @@ Counting pulses over a 1-second gate at `100 Hz` gives only `±1%` quantization 
 ### 6.1 Blower PWM, Tachometer & 120 VAC Safety Schematic (Gate 1 Draft)
 
 ```
-  [120 VAC Line Supply] ──► [CB2: 20A Thermal-Magnetic Breaker] ──► [Safety Contactor K1 (NO)] ──► [A. O. Smith 8.9" Blower P/N 100144909]
+  [120 VAC Line Supply] ──► [CB2: 20A Thermal-Magnetic Breaker] ──► [Safety Contactor K2 (NO)] ──► [A. O. Smith 8.9" Blower P/N 100144909]
                                                                             ▲                        (L / N / PE, 13.0A Continuous)
                                                                             │
                                                                      [Hardware E-Stop (NC)]
@@ -92,33 +92,19 @@ Counting pulses over a 1-second gate at `100 Hz` gives only `±1%` quantization 
 
 ## 8. Operational Flowchart
 
-```
-flowchart TD
-    A([PLC Receives Target Blower RPM]) --> B{Preconditions Met, CB2 Closed<br/>& E-Stop Closed? BL-02}
-    B -- No --> F1[Set PWM = 0% & Flag Interlock Open]
-    B -- Yes --> C{Target RPM Within Verified<br/>Bounds 3000–7350? BL-07}
-    C -- No --> F2[Clamp / Reject Command & Log Bound Violation]
-    C -- Yes --> D[Map Target RPM to Hardware PWM Duty Cycle on Q0.0]
-    D --> E[Capture Blower Tachometer Pulse Period via S7-1200 HSC1]
-    E --> G{Pulse Period < 100 ms<br/>While PWM > 0%? BL-05}
-    G -- No Tach Loss --> F3[Raise FLT-TACH-LOSS, Zero PWM, Route to Stop/Fault]
-    G -- Yes --> H[Compute RPM = 60 / Period_s * PPR BL-04]
-    H --> I{Tracking Error Within<br/>±2% Target? SS-03}
-    I -- Mismatch Timeout --> F3
-    I -- Within Tolerance --> J([Report Valid Measured RPM to Optimizer])
-
-```
+![Subsystem_D_Flowchart](Detailed_Design_Images/Subsystem_D_Flowchart.jpg)
 
 ## 9. Bill of Materials (BOM) — Subsystem D
 
 *Note: The A. O. Smith 8.9-inch blower (`P/N 100144909`, `13.0 A` continuous, ref. value `$497`) and assembled Lochinvar frame are provided in-kind by Lochinvar and listed at `$0` cash purchase.*
 
-| Schematic Ref | Component Description | Manufacturer | Manufacturer P/N | Distributor | Distributor P/N | Qty | Unit Price | Extended Price | Purchasing URL | 
-| ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | 
-| **BLOW1** | 8.9-Inch Combustion Blower (`120 VAC`, `50/60 Hz`, `13.0 A` continuous, PWM/Tach) | A. O. Smith | 100144909 | Lochinvar (Sponsor) | In-Kind Loan | 1 | \$0.00 | \$0.00 | Sponsor-Supplied Hardware | 
-| **CB2** | DIN-Rail Thermal-Magnetic Circuit Breaker (`20 A`, `480 VAC / 125 VDC`, lever) | E-T-A | 4230-T120-K0BE-20A | DigiKey | 4230-T120-K0BE-20A-ND | 1 | \$30.94 | \$30.94 | https://www.digikey.com/en/products/detail/e-t-a/4230-T120-K0BE-20A/7930105 | 
-| **U_OPT1, U_OPT2** | 6 mm DIN-Rail Optocoupler Module (`24 VDC` nominal input, `3–30 VDC` / `0.1 A` output, `10 kHz`) | WAGO | 859-796 | DigiKey | 286-859-796-ND | 2 | \$24.50 | \$49.00 | https://www.digikey.com/en/products/detail/wago-corporation/859-796/2414394 | 
-| **TOTAL** | **Subsystem D Estimated Total** |  |  |  |  |  |  | **\$79.94** |  | 
+| Schematic Ref | Component Description | Manufacturer | Manufacturer P/N | Distributor | Qty | Unit Price | Extended Price | Purchasing URL | 
+| ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | 
+| **BLOW1** | 8.9-Inch Combustion Blower (`120 VAC`, `50/60 Hz`, `13.0 A` continuous, PWM/Tach) | A. O. Smith | 100144909 | Lochinvar (Sponsor) | 1 | \$0.00 | \$0.00 | Sponsor-Supplied Hardware | 
+| **CB2** | Circuit Breaker Thermal Magnetic 20A 277 V AC 60 V DC Lever DIN Rail | Phoenix Contact | 2907573 | DigiKey | 1 | \$21.57 | \$21.57 | https://www.digikey.com/en/products/detail/phoenix-contact/2907573/6109737?s=N4IgTCBcDa4JwAYDsBWJBmEBdAvkA | 
+| **K2** | Safety-Rated Power Contactor (24 VDC Coil, 3-Pole NO, 18 A AC-3, 1NO+1NC Aux, DIN Rail) | Schneider Electric | LC1D18BD | DigiKey | 1 | \$168.30 | \$168.30 | https://www.digikey.com/en/products/detail/schneider-electric/LC1D18BD/22025675 |
+| **U_OPT1, U_OPT2** | 6 mm DIN-Rail Optocoupler Module (`24 VDC` nominal input, `3–30 VDC` / `0.1 A` output, `10 kHz`) | WAGO | 859-796 | DigiKey | 2 | \$60.83 | \$121.66 | https://www.digikey.com/en/products/detail/wago-corporation/859-796/15545873?s=N4IgTCBcDaIBwFYCcBaA7EgbCAugXyA | 
+| **TOTAL** | **Subsystem D Estimated Total** |  |  |  |  |  | **\$311.53** |  | 
 
 ## 10. Analysis of Crucial Design Decisions
 
@@ -132,10 +118,8 @@ flowchart TD
 
 1. A. O. Smith / Lochinvar. *8.9-Inch Combustion Blower Assembly Drawings & Specifications* (`P/N 100144909` / `100347594`).
 
-2. E-T-A Elektrotechnische Apparate GmbH. *4230-T Series Thermal-Magnetic DIN-Rail Circuit Breaker Datasheet* (`4230-T120-K0BE-20A`).
+2. WAGO GmbH & Co. KG. *859-796 Optocoupler Module Datasheet*.
 
-3. WAGO GmbH & Co. KG. *859-796 Optocoupler Module Datasheet*.
+3. Siemens AG. *SIMATIC S7-1200 Programmable Controller System Manual — High-Speed Counters (HSC) & Pulse Width Modulation (PWM)*.
 
-4. Siemens AG. *SIMATIC S7-1200 Programmable Controller System Manual — High-Speed Counters (HSC) & Pulse Width Modulation (PWM)*.
-
-5. National Fire Protection Association (NFPA). *NFPA 70: National Electrical Code* & International Electrotechnical Commission (IEC). *IEC 60204-1*.
+4. National Fire Protection Association (NFPA). *NFPA 70: National Electrical Code* & International Electrotechnical Commission (IEC). *IEC 60204-1*.
