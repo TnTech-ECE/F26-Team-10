@@ -1,7 +1,7 @@
 # Detailed Design: Subsystem F — Data Logging, Reporting, and Validation
 **Project:** Automated Combustion Commissioning and Optimization for the Lochinvar Hellcat Combustion System  
 **Customer:** Lochinvar Corporation | **Supervisor:** Ben Putnam | **Instructor:** Christopher Johnson  
-**Primary Owner:** Ethan Davenport (with Alex Marquez for Validation Metrics)  
+**Subsystem Lead:** Ethan Davenport (with Alex Marquez for Validation Metrics)  
 **Course:** ECE 4961 Capstone Design 1  
 
 ---
@@ -74,22 +74,7 @@ Operating on the Raspberry Pi supervisory computer, Subsystem F records run meta
 
 ## 8. Operational Flowchart
 
-```mermaid
-flowchart TD
-    A([Run Initialized in Subsystem B]) --> B[Generate Unique test_id & Exclusive Run Directory LOG-01 / LOG-10]
-    B --> C[Write Run Header: Git SHA, Config Hash, Limits & Sources LOG-03 / SW-11]
-    C --> D[Log Operator Precondition Sign-Off UI-02]
-    D --> E[Active Loop: Append >= 1 Hz Telemetry with Source Tags to telemetry.csv LOG-02 / LOG-04]
-    E --> F{State Change, Fault,<br/>or E-Stop Event?}
-    F -- Yes --> G[Write Event to audit_events.jsonl & Call fsync Immediately LOG-09]
-    G --> H{Run Terminated or Complete?}
-    F -- No --> H
-    H -- No --> E
-    H -- Yes --> I[Record Manual Operator Approval / Rejection Decision R-17]
-    I --> J[Render ASHRAE 202 Commissioning Report PDF/HTML with Limitations LOG-05]
-    J --> K[Run Integrity Cross-Check: Report vs. Raw CSV/JSONL V-09]
-    K --> L([Export Files & Close Run])
-```
+![Subsystem_F_Flowchart](Detailed_Design_Images/Subsystem_F_Flowchart.jpg)
 
 ---
 
@@ -97,11 +82,11 @@ flowchart TD
 
 *Note: Subsystem F executes on the Raspberry Pi 4B/5 and industrial microSD card accounted for in Subsystem A (`U1`, `MEM1`), requiring only a dedicated USB flash drive for physical report transfer and open-source Python libraries (`pandas`, `numpy`, `scipy`, `jinja2`, `weasyprint`).*
 
-| Schematic Ref | Component Description | Manufacturer | Manufacturer P/N | Distributor | Distributor P/N | Qty | Unit Price | Extended Price | Purchasing URL |
-|:---|:---|:---|:---|:---|:---|---:|---:|---:|:---|
-| **USB1** | Industrial Metal USB 3.0 Flash Drive (`32 GB`, for offline report/CSV export `UI-10`) | Kingston | DTKN/32GB | DigiKey | 2418-DTKN/32GB-ND | 1 | $11.50 | $11.50 | https://www.digikey.com/en/products/detail/kingston/DTKN-32GB/16676891 |
-| **SW_LIB** | Python Logging, Statistical Validation & PDF Reporting Stack (`pandas`, `numpy`, `jinja2`, `weasyprint`) | Open Source (PSF / BSD) | N/A | PyPI | N/A | 1 | $0.00 | $0.00 | https://pypi.org/ |
-| **TOTAL** | **Subsystem F Estimated Total** | | | | | | | **$11.50** | *(Compute hardware shared with Subsystem A)* |
+| Schematic Ref | Component Description | Manufacturer | Manufacturer P/N | Distributor | Qty | Unit Price | Extended Price | Purchasing URL |
+|:---|:---|:---|:---|:---|---:|---:|---:|:---|
+| **USB1** | Industrial Metal USB 3.0 Flash Drive (`64 GB`, for offline report/CSV export `UI-10`) | Kingston | DTKNG2/64GB | DigiKey | 1 | $31.03 | $31.03 | https://www.digikey.com/en/products/detail/kingston-technology/DTKNG2-64GB/30380132?gclsrc=aw.ds&gad_source=1&gad_campaignid=24445283752&gbraid=0AAAAADrbLlgoCnCpl2nQjnUKSCchBWxVy&gclid=Cj0KCQiA5snYBhDCARIsAAfbTj7QfzTTEBwmXBJNuYxfLKm3QpHmppAltQGXaJnFYHNUaBSRQmviEnMaAuf7EALw_wcB |
+| **SW_LIB** | Python Logging, Statistical Validation & PDF Reporting Stack (`pandas`, `numpy`, `jinja2`, `weasyprint`) | Open Source (PSF / BSD) | N/A | PyPI | 1 | $0.00 | $0.00 | https://pypi.org/ |
+| **TOTAL** | **Subsystem F Estimated Total** | | | | | | **$31.03** | *(Compute hardware shared with Subsystem A)* |
 
 ---
 
