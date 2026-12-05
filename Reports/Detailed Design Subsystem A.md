@@ -1,7 +1,7 @@
 # Detailed Design: Subsystem A — Operator Interface and Workflow
 **Project:** Automated Combustion Commissioning and Optimization for the Lochinvar Hellcat Combustion System  
 **Customer:** Lochinvar Corporation | **Supervisor:** Ben Putnam | **Instructor:** Christopher Johnson  
-**Primary Owner:** Ethan Davenport  
+**Subsystem Lead:** Ethan Davenport  
 **Course:** ECE 4961 Capstone Design 1  
 
 ---
