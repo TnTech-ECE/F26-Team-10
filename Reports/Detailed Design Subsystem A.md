@@ -76,7 +76,7 @@ Subsystem A is a pure software and standard peripheral subsystem (Raspberry Pi 4
 
 ## 8. Operational Flowchart
 
-![Subsystem_A_Flowchart](Reports/Detailed_Design_Images/Subsystem_A_Flowchart.jpg)
+![Subsystem_A_Flowchart](Detailed_Design_Images/Subsystem_A_Flowchart.jpg)
 
 ---
 
