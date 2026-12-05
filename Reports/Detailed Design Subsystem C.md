@@ -103,7 +103,7 @@ During Midterm review, it was identified that the stock `SQM33.550A9` stepper ac
 
 | Schematic Ref | Component Description | Manufacturer | Manufacturer P/N | Distributor | Qty | Unit Price | Extended Price | Purchasing URL |
 |:---|:---|:---|:---|:---|---:|---:|---:|:---|
-| **M1, M2** | Rotary Damper Actuator (`120 VAC`, `4–20 mA`, `25 s`, `10 mm` D-shaft, CCW, `135 Ω` feedback pot) | Siemens | SQM40.255R11 | SupplyHouse / HVAC Distributors | 2 | $626.14 | $1,252.28 | https://shoprelevant.com/siemens-sqm40-255r11-control-valve-actuator-346862?srsltid=AY6E961rdb-k4S6f7YX3raz2MjfGxJ0WWzd83cWUJQOnaFUHq6q9JM68 |
+| **M1, M2** | Rotary Damper Actuator (`120 VAC`, `4–20 mA`, `25 s`, `10 mm` D-shaft, CCW, `135 Ω` feedback pot) | Siemens | SQM40.255R11 | Shop Relevant | 2 | $626.14 | $1,252.28 | https://shoprelevant.com/siemens-sqm40-255r11-control-valve-actuator-346862?srsltid=AY6E961rdb-k4S6f7YX3raz2MjfGxJ0WWzd83cWUJQOnaFUHq6q9JM68 |
 | **AO1** | SIMATIC S7-1200 SM 1232 Analog Output Module (2-Ch, `±10 V` / `0–20 mA`, 14-bit) | Siemens | 6ES7232-4HD50-0XB | DigiKey | 1 | $241.50 | $241.50 | https://www.digikey.com/en/products/detail/siemens/6ES72324HD500XB0/26517294?s=N4IgTCBcDaIGwFEDKB2MBmMBaALACQBEBWABixIA0AhEAXQF8g |
 | **PB1** | Emergency Stop Switch DPST-NO/NC Panel Mount, Front | IDEC | HW1B-V4F11-R | DigiKey | 1 | $56.39 | $56.39 | https://www.digikey.com/en/products/detail/idec/HW1B-V4F11-R/18702832?s=N4IgTCBcDa5gtvABAUwM4BcD2AHEBdAXyA |
 | **K1** | Safety-Rated Power Contactor (`24 VDC` Coil, `3-Pole NO`, `120 VAC` load switching) | Schneider Electric | LC1D09BD | DigiKey | 1 | $128.43 | $128.43 | https://www.digikey.com/en/products/detail/schneider-electric/LC1D09BD/22023323?s=N4IgTCBcDaIDIGECMARADATgEIpAXQF8g |
