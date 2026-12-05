@@ -90,7 +90,7 @@ Subsystem A is a pure software and standard peripheral subsystem (Raspberry Pi 4
 | **DISP1** | RASPBERRY PI TOUCH DISPLAY 2 | Raspberry Pi | 7inch HDMI LCD (C) | DigiKey | 1 | $60.00 | $60.00 | https://www.digikey.com/en/products/detail/raspberry-pi/SC1635/25323450?gclsrc=aw.ds&gad_source=1&gad_campaignid=20228387720&gbraid=0AAAAADrbLlj8TQnhfznLHpMHASdrBPRHs&gclid=Cj0KCQiAw8TYBhCLARIsAORGCx588oSPzXd0YCJ2OQrgvDpvd52PILFe07Klrf9xb04TJxFOuLUZqsUaAhypEALw_wcB |
 | **MEM1** | 64 GB Industrial High-Endurance microSD Card | SanDisk | SDSQQNR-064G-GN6IA 28461906 | Amazon | 1 | $25.99 | $25.99 | https://www.amazon.com/SanDisk-Endurance-microSDXC-Adapter-Monitoring/dp/B07P3D6Y5B/ref=sr_1_3?dib=eyJ2IjoiMSJ9.CSqDHFJxPhMNRf7tWYcS7h1ofWjwg0r5dZghhfaZrm_iOCKRizNXDWXV-Pih32rJ2wyW5BkEEWP5xEaE8LYjCUybLtM4qCLR8uZMtj5FzeqnWcpEUCr8JeCWLsIm9Z7OeME0g9zjjEYZzFbqOO5re94D4MmaRXnsTE0tcamaiQN-AmIcRO8KshraLHJbk6gm5NuOgOxXHSpqEuIhmDgtH0_y1x6v9Nj1C7f60FmiaYk.lnP0-0RUIXeFrpKOo_0qiZyKZBI8lhowcKBaDtlU96A&dib_tag=se&keywords=64gb%2Bhigh%2Bendurance%2Bmicro%2Bsd%2Bcard&qid=1796357669&sr=8-3&th=1 |
 | **PS1** | DIN-Rail 5 VDC, 3 A Power Supply (for Raspberry Pi) | MEAN WELL | HDR-30-5 | DigiKey | 1 | $15.40 | $15.40 | https://www.digikey.com/en/products/detail/mean-well-usa-inc/HDR-30-5/7703801?gclsrc=aw.ds&gad_source=1&gad_campaignid=20232005509&gbraid=0AAAAADrbLliFIoOMNFCOzonmhk94XFtbi&gclid=Cj0KCQiAw8TYBhCLARIsAORGCx4oeq_R8iyr4NmEoj5G3AIZrm6z_R53p4HDjn6-XmSqxxZ_F51__uYaAr05EALw_wcB |
-| **TOTAL** | **Subsystem A Estimated Total** | | | | | | | **$201.39** | |
+| **TOTAL** | **Subsystem A Estimated Total** | | | | | | **$201.39** | |
 
 ---
 
