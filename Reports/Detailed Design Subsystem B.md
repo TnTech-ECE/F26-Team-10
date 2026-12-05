@@ -1,7 +1,7 @@
 # Detailed Design: Subsystem B — Supervisory Computer and Optimization Software
 **Project:** Automated Combustion Commissioning and Optimization for the Lochinvar Hellcat Combustion System  
 **Customer:** Lochinvar Corporation | **Supervisor:** Ben Putnam | **Instructor:** Christopher Johnson  
-**Primary Owner:** Charles Lutz  
+**Subsystem Lead:** Charles Lutz  
 **Course:** ECE 4961 Capstone Design 1  
 
 ---
@@ -11,7 +11,7 @@ Subsystem B is the computational and decision-making core of the prototype. It c
 
 To satisfy industrial reliability requirements while preserving rapid algorithm development, Subsystem B employs a **two-tier control architecture**:
 1. **Supervisory Compute Tier (Raspberry Pi 4B/5 — Python):** Executes the explicit finite state machine (`SW-01`), bounded local neighborhood search (`SW-03`), objective function scoring (`SW-04`), deterministic dataset replay (`SW-10`), and logging coordination.
-2. **Deterministic Field Control Tier (Siemens SIMATIC S7-1200 CPU 1212C DC/DC/DC):** Executes deterministic scan-cycle I/O control, scales `4–20 mA` commands to the `SQM40` actuators, generates hardware PWM (`Q0.0`) for the blower, captures tachometer pulse periods via 100 kHz High-Speed Counter (`HSC1`), reads analog feedback (`AI0–AI3`), and monitors the hardware E-Stop interlock (`I0.1`).
+2. **Deterministic Field Control Tier (Siemens SIMATIC S7-1200 G2 CPU 1212C DC/DC/DC):** Executes deterministic scan-cycle I/O control, scales `4–20 mA` commands to the `SQM40` actuators, generates hardware PWM (`Q0.0`) for the blower, captures tachometer pulse periods via 100 kHz High-Speed Counter (`HSC1`), reads analog feedback (`AI0–AI3`), and monitors the hardware E-Stop interlock (`I0.1`).
 
 ---
 
@@ -47,11 +47,7 @@ To satisfy industrial reliability requirements while preserving rapid algorithm 
 * **Raspberry Pi Supervisory Application (Python 3.11+):**
   * **State Machine (`state_machine.py`):** Governs transitions across all 10 states (`SW-01`). Any `Stop` signal, S7-1200 fault bit, or stabilization timeout routes immediately to `Stop/Fault`.
   * **Bounded Local Optimizer (`optimizer.py`):** Initializes at the piecewise-linear interpolation of **Sponsor Table A.1** for each modulation point (`1–9`) and performs a bounded coordinate-pattern search within $\pm \Delta \theta_{\text{air}}, \pm \Delta \theta_{\text{gas}}, \pm \Delta \text{RPM}$.
-  * **Objective Function:** Minimizes the weighted multi-objective cost:
-
-$$J = w_{\text{O}_2}\left(\text{O}_2 - \text{O}_{2,\text{target}}\right)^2 + w_{\text{CO}}\,\max\left(0, \text{CO} - \text{CO}_{\text{limit}}\right)^2 + w_{\text{move}}\left\|\mathbf{u}_k - \mathbf{u}_{k-1}\right\|_2^2$$
-
-  where $\text{O}_{2,\text{target}} \approx 3.0\%$ (~15% excess air reference), $\text{CO}_{\text{limit}}$ is enforced as a hard rejection boundary (`SW-04`), and $w_{\text{move}}$ penalizes excessive actuator travel.
+  
 * **Siemens SIMATIC S7-1200 PLC Program (TIA Portal / Ladder & SCL):**
   * Hosts a **Modbus TCP Server (`MB_SERVER`)** over onboard Ethernet (`PN/IE`), exchanging a 16-word Holding Register map (`Commands`, `Setpoints`, `Heartbeat`) and 16-word Input Register map (`Measured Angles`, `Tach RPM`, `O2/CO Pot Voltages`, `Fault Word`) every `250 ms`.
   * Executes hardware-level range clamping (`LIMIT` blocks) on `AQ0`, `AQ1`, and `Q0.0` PWM duty cycle as a secondary defense-in-depth barrier beneath the Raspberry Pi's software checks.
@@ -126,7 +122,7 @@ flowchart TD
 | **PS2** | DIN-Rail 24 VDC, 5 A (120 W) Industrial Power Supply (PLC, Sensors & Safety Relay) | MEAN WELL | NDR-120-24 | DigiKey | 1 | $30.00 | $30.00 | https://www.digikey.com/en/products/detail/mean-well-usa-inc/NDR-120-24/7705220?gclsrc=aw.ds&gad_source=1&gad_campaignid=20232005509&gbraid=0AAAAADrbLliFIoOMNFCOzonmhk94XFtbi&gclid=Cj0KCQiAw8TYBhCLARIsAORGCx5GVJCLfbmQzVtUyRyFPqRPPQqik29eWJoVJzz8EBhoZrqC3HRla70aAnwHEALw_wcB |
 | **ETH1** | Shielded Cat6 Ethernet Patch Cable (1 m, Raspberry Pi to S7-1200) | C2G | C2G 00861 | Amazon | 1 | $6.95 | $6.95 | https://www.amazon.com/C2G-00861-Snagless-Shielded-Network/dp/B00ER7N52M/ref=sr_1_5?crid=2QDBA1EYRKYAI&dib=eyJ2IjoiMSJ9.0zJvH-7rUAo0fzI9_PCNwXuirYQK2USXxpQxbQjkya-zglruiA-c3tzW6qf1GQAkq23yL8phMzYf3DZnmlug6ZgBcxMo9eoabdIvTy8-5NTIia0LFyhoQeR2R191wW9urSIBINaZPBfbRrESKSYgEt3LCT4fe1pIjhT1alvSVcQ5wpDirr6ZlKUVINiiOYZdHFrENmLC32-kUT0PCJBbBWnYak__CxtMvs_UHz0M4JsgPEC-NzMWVGUbWtUFsv9vuW_k8lO3hr9iNeobQuZzTOZAldBD5qiyvhhQ-_3dupE.d7iZtE2gAxX3xDzqGP_umqH_m0pFpVR2Oe54x_3vZxU&dib_tag=se&keywords=Shielded%2BCat6%2BEthernet%2BPatch%2BCable&qid=1796359381&refinements=p_n_g-1003316711111%3A23949368011&rnid=23949337011&s=electronics&sprefix=shielded%2Bcat6%2Bethernet%2Bpatch%2Bcable%2Celectronics%2C137&sr=1-5&th=1 |
 | **RAIL1** | 35 mm Slotted Steel DIN Rail (10 in length) | WAGO Corporation | 210-112 | DigiKey | 2 | $2.41 | $4.82 | https://www.digikey.com/en/products/detail/wago-corporation/210-112/27691821?s=N4IgjCBcoLQBxVAYygMwIYBsDOBTANCAPZQDaIATAJwAsAbCALoC%2BzhFZIAIgJYB2AAgBK6HpibMgA |
-| **TOTAL** | **Subsystem B Estimated Total** | | | | | | | **$492.87** | |
+| **TOTAL** | **Subsystem B Estimated Total** | | | | | | **$492.87** | |
 
 ---
 
