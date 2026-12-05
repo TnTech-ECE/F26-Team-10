@@ -79,8 +79,7 @@ Because the project is strictly **gas-free (`R-09`)**, live flue-gas sensors can
 
 ## 8. Operational Flowchart
 
-<img width="2147" height="3249" alt="image" src="https://github.com/user-attachments/assets/07d59223-2b0f-49c5-8bfa-b3a6a39cc5de" />
-
+![Subsytem_E_Flowchart](Detailed_Design_Images/Subsytem_E_Flowchart.jpg)
 
 ---
 
