@@ -1,7 +1,7 @@
 # Detailed Design: Subsystem E — Sensor, Simulation, and Data-Input Subsystem
 **Project:** Automated Combustion Commissioning and Optimization for the Lochinvar Hellcat Combustion System  
 **Customer:** Lochinvar Corporation | **Supervisor:** Ben Putnam | **Instructor:** Christopher Johnson  
-**Primary Owner:** Alex Marquez  
+**Subsystem Lead:** Alex Marquez  
 **Course:** ECE 4961 Capstone Design 1  
 
 ---
