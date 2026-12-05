@@ -76,30 +76,7 @@ Subsystem A is a pure software and standard peripheral subsystem (Raspberry Pi 4
 
 ## 8. Operational Flowchart
 
-```mermaid
-flowchart TD
-    A([Start UI Application]) --> B[Load Profile & Hardware Envelope UI-09]
-    B --> C[Select Mode: BENCH HARDWARE or SIMULATION/REPLAY UI-01]
-    C --> D{Mode == BENCH HARDWARE?}
-    D -- Yes --> E[Display Gas-Isolated & Guarding Precondition Checklist UI-02]
-    E --> F{All Preconditions Confirmed & S7-1200 Online?}
-    F -- No --> E
-    F -- Yes --> G[Enable START Button]
-    D -- No --> G
-    G --> H[Operator Clicks START]
-    H --> I[Display Live Telemetry, Source Badges & Persistent STOP UI-03..UI-06]
-    I --> J{Persistent STOP Clicked or Fault Received?}
-    J -- Yes --> K[Display Fault Cause, Timestamp & Recovery Steps UI-08]
-    K --> L{Operator Acknowledges & Resets?}
-    L -- No --> K
-    L -- Yes --> M[Transition to Review Screen]
-    J -- No --> N{Run Completed?}
-    N -- No --> I
-    N -- Yes --> M
-    M --> O[Operator Reviews Results & Limitations: APPROVE or REJECT UI-07 / R-17]
-    O --> P[Export CSV Raw Log & PDF/HTML Report UI-10]
-    P --> Q([End Session])
-```
+![Subsystem_A_Flowchart](Reports/Detailed_Design_Images/Subsystem_A_Flowchart.jpg)
 
 ---
 
