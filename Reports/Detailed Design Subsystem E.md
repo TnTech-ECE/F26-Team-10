@@ -66,9 +66,7 @@ Because the project is strictly **gas-free (`R-09`)**, live flue-gas sensors can
 
 ### 6.1 Simulated $\text{O}_2$ & $\text{CO}$ Panel Potentiometer Voltage-Divider Schematic
 
-```
-<img width="700" height="592" alt="Subsystem_E_Schematic" src="https://github.com/user-attachments/assets/6bcd8758-c457-4283-b17c-64496f5ada41" />
-```
+![Subsystem_E_Schematic](Detailed_Design_Images/Subsystem_E_Schematic.png)
 
 * **Status Statement (Full Multi-Channel Wiring Diagram):** **Still in development.** The complete enclosure terminal block diagram integrating `SM 1231` channels `AI2–AI5` with the main S7-1200 backplane is still in development pending final enclosure layout in Capstone 2.
 
