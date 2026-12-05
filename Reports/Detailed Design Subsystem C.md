@@ -1,7 +1,7 @@
 # Detailed Design: Subsystem C — Actuator Command and Feedback Interface
 **Project:** Automated Combustion Commissioning and Optimization for the Lochinvar Hellcat Combustion System  
 **Customer:** Lochinvar Corporation | **Supervisor:** Ben Putnam | **Instructor:** Christopher Johnson  
-**Primary Owner:** Daniel Craig  
+**Subsystem Lead:** Daniel Craig  
 **Course:** ECE 4961 Capstone Design 1  
 
 ---
@@ -9,7 +9,7 @@
 ## 1. Function of the Subsystem
 Subsystem C provides verified, independently addressable proportional command and continuous position feedback paths for both the **Air Damper Actuator** and **Gas Damper Actuator** mounted on the Lochinvar/A. O. Smith intake assembly (`P/N 100303976` / `1001303976`).
 
-During Midterm review, it was identified that the stock `SQM33.550A9` stepper actuators require a proprietary Siemens LMV2/LMV3 controller bus and provide only endpoint switches rather than continuous analog angle feedback—preventing verification of `SS-02` ($\pm 0.1^\circ$) and `ACT-05` (position mismatch). To resolve this while maintaining exact mechanical compatibility with the Hellcat intake housing, Subsystem C replaces the two stepper actuators with drop-in **Siemens SQM40.255R11** (or `SQM40.244R11`) PLC-controlled rotary actuators driven by a **Siemens S7-1200 SM 1232 Analog Output Module (`4–20 mA`)** and monitored via DIN-rail potentiometer-to-`0–10 VDC` transmitters into the **S7-1200 CPU 1212C** analog inputs (`AI0`, `AI1`).
+During Midterm review, it was identified that the stock `SQM33.550A9` stepper actuators require a proprietary Siemens LMV2/LMV3 controller bus and provide only endpoint switches rather than continuous analog angle feedback—preventing verification of `SS-02` ($\pm 0.1^\circ$) and `ACT-05` (position mismatch). To resolve this while maintaining exact mechanical compatibility with the Hellcat intake housing, Subsystem C replaces the two stepper actuators with drop-in **Siemens SQM40.255R11** (or `SQM40.244R11`) PLC-controlled rotary actuators driven by a **Siemens S7-1200 SM 1232 Analog Output Module (`4–20 mA`)** and monitored via the **S7-1200 CPU 1212C** analog inputs (`AI0`, `AI1`).
 
 ---
 
@@ -94,44 +94,27 @@ During Midterm review, it was identified that the stock `SQM33.550A9` stepper ac
 
 ## 8. Operational Flowchart
 
-```mermaid
-flowchart TD
-    A([PLC Receives Target Air & Gas Angles]) --> B{Preconditions Met &<br/>E-Stop Closed? ACT-07}
-    B -- No --> F1[Hold Outputs & Set Fault Bit]
-    B -- Yes --> C{Targets Within Verified<br/>Travel Envelope? ACT-04}
-    C -- No --> F2[Clamp / Reject Command & Log Violation]
-    C -- Yes --> D[Scale Angles to 4–20 mA Counts on SM 1232 AQ0/AQ1]
-    D --> E[Read AI0/AI1 Potentiometer Transmitters 0–10 VDC]
-    E --> G{Feedback Within Valid<br/>0.2–10.2 V Span? ACT-07}
-    G -- No Open/Short Pot --> F1
-    G -- Yes --> H[Convert Voltage to Measured Degrees via Calibration ACT-09]
-    H --> I{Error <= Tolerance Within<br/>25 s Stroke Timeout? ACT-05}
-    I -- Timeout Exceeded --> F3[Raise FLT-ACT-MISMATCH & Route to Stop/Fault]
-    I -- Settled --> J([Report Valid Measured Angles to Optimizer])
-```
+![Subsystem_C_Flowchart](Detailed_Design_Images/Subsystem_C_Flowchart.jpg)
 
 ---
 
 ## 9. Bill of Materials (BOM) — Subsystem C
 
-*Note: Confirm whether the sponsor-supplied intake assembly already includes the `ASK33.1` mounting bracket before ordering `BRK1`.*
 
-| Schematic Ref | Component Description | Manufacturer | Manufacturer P/N | Distributor | Distributor P/N | Qty | Unit Price | Extended Price | Purchasing URL |
-|:---|:---|:---|:---|:---|:---|---:|---:|---:|:---|
-| **M1, M2** | Rotary Damper Actuator (`120 VAC`, `4–20 mA`, `25 s`, `10 mm` D-shaft, CCW, `135 Ω` feedback pot) | Siemens | SQM40.255R11 | SupplyHouse / HVAC Distributors | SQM40.255R11 | 2 | $672.00 | $1,344.00 | https://www.supplyhouse.com/Siemens-SQM40-255R11-Actuator-25-Sec-Timing-120V-4-20mA |
-| **AO1** | SIMATIC S7-1200 SM 1232 Analog Output Module (2-Ch, `±10 V` / `0–20 mA`, 14-bit) | Siemens | 6ES7232-4HA30-0XB0 | Automation24 / DigiKey | 6ES7232-4HA30-0XB0 | 1 | $202.00 | $202.00 | https://www.automation24.com/analog-output-module-siemens-simatic-s7-1200-sm-1232-6es7232-4ha30-0xb0 |
-| **TX1, TX2** | DIN-Rail Potentiometer-to-`0–10 VDC` Isolated Signal Conditioner (`24 VDC` powered) | Phoenix Contact | MINI MCR-SL-R-UI | DigiKey | 277-2142-ND | 2 | $118.00 | $236.00 | https://www.digikey.com/en/products/detail/phoenix-contact/2864095/1627051 |
-| **PB1** | 22 mm Mushroom Emergency Stop Push-Button (`1 NC + 1 NO`, Twist-to-Release) | Schneider Electric | XB4BS8442 | DigiKey | 2714-XB4BS8442-ND | 1 | $36.00 | $36.00 | https://www.digikey.com/en/products/detail/schneider-electric/XB4BS8442/5176389 |
-| **K1** | Safety-Rated Power Contactor (`24 VDC` Coil, `3-Pole NO`, `120 VAC` load switching) | Schneider Electric | LC1D09BD | DigiKey | 2714-LC1D09BD-ND | 1 | $48.00 | $48.00 | https://www.digikey.com/en/products/detail/schneider-electric/LC1D09BD/5176651 |
-| **CB1** | DIN-Rail Thermal-Magnetic Miniature Circuit Breaker (`1-Pole`, `5 A`, `120 VAC`) | Phoenix Contact | TMC 71B 05A | DigiKey | 277-17254-ND | 1 | $22.00 | $22.00 | https://www.digikey.com/en/products/detail/phoenix-contact/1019967/10293561 |
-| **TOTAL** | **Subsystem C Estimated Total** | | | | | | | **$1,888.00** | |
+| Schematic Ref | Component Description | Manufacturer | Manufacturer P/N | Distributor | Qty | Unit Price | Extended Price | Purchasing URL |
+|:---|:---|:---|:---|:---|---:|---:|---:|:---|
+| **M1, M2** | Rotary Damper Actuator (`120 VAC`, `4–20 mA`, `25 s`, `10 mm` D-shaft, CCW, `135 Ω` feedback pot) | Siemens | SQM40.255R11 | SupplyHouse / HVAC Distributors | 2 | $626.14 | $1,252.28 | https://shoprelevant.com/siemens-sqm40-255r11-control-valve-actuator-346862?srsltid=AY6E961rdb-k4S6f7YX3raz2MjfGxJ0WWzd83cWUJQOnaFUHq6q9JM68 |
+| **AO1** | SIMATIC S7-1200 SM 1232 Analog Output Module (2-Ch, `±10 V` / `0–20 mA`, 14-bit) | Siemens | 6ES7232-4HD50-0XB | DigiKey | 1 | $241.50 | $241.50 | https://www.digikey.com/en/products/detail/siemens/6ES72324HD500XB0/26517294?s=N4IgTCBcDaIGwFEDKB2MBmMBaALACQBEBWABixIA0AhEAXQF8g |
+| **PB1** | Emergency Stop Switch DPST-NO/NC Panel Mount, Front | IDEC | HW1B-V4F11-R | DigiKey | 1 | $56.39 | $56.39 | https://www.digikey.com/en/products/detail/idec/HW1B-V4F11-R/18702832?s=N4IgTCBcDa5gtvABAUwM4BcD2AHEBdAXyA |
+| **K1** | Safety-Rated Power Contactor (`24 VDC` Coil, `3-Pole NO`, `120 VAC` load switching) | Schneider Electric | LC1D09BD | DigiKey | 1 | $128.43 | $128.43 | https://www.digikey.com/en/products/detail/schneider-electric/LC1D09BD/22023323?s=N4IgTCBcDaIDIGECMARADATgEIpAXQF8g |
+| **CB1** | DIN-Rail Thermal-Magnetic Miniature Circuit Breaker (`1-Pole`, `5 A`, `120 VAC`) | Phoenix Contact | 1019912 | DigiKey | 1 | $17.26 | $17.26 | https://www.digikey.com/en/products/detail/phoenix-contact/1019912/9656026?s=N4IgTCBcDaICoFkDCACA7ARgEIoAwFYBBEAXQF8g |
+| **TOTAL** | **Subsystem C Estimated Total** | | | | | | **$1,695.86** | |
 
 ---
 
 ## 10. Analysis of Crucial Design Decisions
 1. **Replacing `SQM33.550A9` with Drop-In `SQM40.255R11` Actuators:** Attempting to reverse-engineer the proprietary Siemens LMV3 stepper/optical-encoder bus on the `SQM33` introduces major schedule risk (`Risk Register`) and still lacks an independent analog feedback signal for `ACT-06`. Switching to `SQM40.255R11` preserves the exact `10 mm` D-shaft and `ASK33.1` mounting geometry while providing industry-standard `4–20 mA` control and an internal feedback potentiometer.
 2. **Resolution & Accuracy Analysis (`SS-02` Target $\pm 0.1^\circ$):** The `SM 1232` 14-bit DAC (`16,384` steps over `90°`) provides a command resolution of $90^\circ / 16384 \approx 0.0055^\circ$ per count, and the `CPU 1212C` 12-bit ADC (`4,096` steps over `90°`) provides a feedback resolution of $90^\circ / 4096 \approx 0.022^\circ$ per count—both well within the `0.1°` target (`SS-02`), leaving overall mechanical accuracy governed solely by `SQM40` gear backlash and potentiometer linearity (to be quantified across 10 runs in `V-08`).
-3. **3-Way Isolated Potentiometer Transmitters (`TX1`, `TX2`):** Using dedicated isolated transmitters rather than a raw resistor divider across the `135 Ω` potentiometer avoids loading errors and prevents any `120 VAC` fault inside the actuator from reaching the S7-1200 analog inputs (`R-14`).
 
 ---
 
